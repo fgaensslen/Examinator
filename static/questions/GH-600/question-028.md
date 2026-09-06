@@ -5,8 +5,15 @@ question: |
     - Explorer gathers context by using read-only tools.
     Modifier applies focused edits.
     - You are adding a new agent named Summarizer that generates a concise summary after modifications are complete. Summarizer includes the following YAML frontmatter.
-    ![](question-028.png)
-
+    ```
+    ---
+    name: Summarizer
+    description: Produce a concise summary of recent changes
+    tools: ['fetch']
+    user-invocable: false
+    disable-model-invocation: true
+    ---
+    ```
     The Orchestrator agent lists all three agents in its agents property.
 
     After adding the Summarizer agent, Orchestrator successfully runs Explorer and Modifier but fails to run Summarizer.

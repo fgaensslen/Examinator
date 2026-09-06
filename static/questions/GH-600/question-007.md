@@ -1,8 +1,11 @@
 ---
 question: |
-    You have a GitHub repository that uses the following GrtHub Copilot CLI command in a Bash script.
-    ![](question-007.png)
-
+    You have a GitHub repository that uses the following GitHub Copilot CLI command in a Bash script.
+    ```
+    #!/usr/bin/env bash
+    set -euo pipefail
+    PROMPT="Update dependencies, run tests, and open a pull request if changes are needed."copilot --autopilot --yolo --max--autopilot-continuous 10 -p "$PROMPT"
+    ```
     For each of the following statements, select Yes if the statement is true. Otherwise, select No.
 
     NOTE: Each correct selection is worth one point.

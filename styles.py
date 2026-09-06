@@ -344,12 +344,20 @@ div:has([data-testid="stSelectbox"]) {
 .code-line, 
 .code-line p {
     font-family: 'Consolas', 'Monaco', 'Courier New', monospace !important;
-    font-size: 13.5px !important;
+    font-size: 12px !important;
     line-height: 1.25 !important;
     margin: 0 !important;
     padding: 0 !important;
     white-space: pre-wrap !important;
     overflow-wrap: break-word !important;
+}
+
+[data-testid="stMarkdownContainer"] pre,
+[data-testid="stMarkdownContainer"] pre code {
+    font-size: 12px !important;
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
 }
 
 /* PREVENT CONTAINER OVERFLOW */
