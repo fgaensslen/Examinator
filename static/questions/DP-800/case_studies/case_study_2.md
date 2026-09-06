@@ -13,15 +13,12 @@ linked_questions:
 # Case Study
 This is a case study. Case studies are not timed separately. You can use as much exam time as you would like to complete each case. However, there may be additional case studies and sections on this exam. You must manage your time to ensure that you are able to complete all questions included on this exam in the time provided.
 
-
 To answer the questions included in a case study, you will need to reference information that is provided in the case study. Case studies might contain exhibits and other resources that provide more information about the scenario that is described in the case study. Each question is independent of the other questions in this case study.
-
 
 At the end of this case study, a review screen will appear. This screen allows you to review your answers and to make changes before you move to the next section of the exam. After you begin a new section, you cannot return to this section.
 
 # Azure Environment
 Fabrikam has a single Azure subscription in the East US 2 Azure region. The subscription contains an Azure SQL database named DB1. DB1 contains the following tables:
-
 
 - Patients
 - Employees
@@ -39,23 +36,15 @@ Fabrikam plans to manage all changes to Azure SQL Database objects by using sour
 # Security Requirements
 Fabrikam identifies the following security requirements:
 
-
 - The TransactionProcessing application must use a passwordless connection to DB1.
 - The Employees table contains two columns named TaxID and Salary that must be encrypted at rest.
 - Auditors must have a tamper-evident history of transactions with cryptographic proof of changes to the employee data.
 
-
-Database Performance Requirements
-
-
+# Database Performance Requirements
 Records accessed by using sp_UpdateProcedureForPatient must NOT be changed by other transactions while the stored procedure runs.
 
-
-AI Search, Embeddings, and Vector Indexing
-
-
+# AI Search, Embeddings, and Vector Indexing
 Fabrikam identifies the following AI-related requirements:
-
 
 - Queries to the ProcedureDocuments table must use Reciprocal Rank Fusion (RRF).
 - Users must be able to query the data in DB1 by using prompts in Copilot in Microsoft Fabric.
@@ -63,7 +52,6 @@ Fabrikam identifies the following AI-related requirements:
 
 # Development Requirements
 Fabrikam identifies the following development requirements:
-
 
 - Provide the functionality to retrieve all the transactions of a given patient between two dates, showing a running total.
 - Expose a Data API builder (DAB) configuration file to enable Azure services to perform the following operations over a REST API:
