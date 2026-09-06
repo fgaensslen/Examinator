@@ -287,6 +287,15 @@ if st.session_state.current_view == "dashboard":
                             st.session_state.current_view = "quiz"
                             st.rerun()
 
+                        st.markdown(
+                            """
+                            <div style="text-align: center; margin-top: -15px; color: #6b7280; font-size: 0.75rem; font-style: italic;">
+                            (Provided answers can be incorrect)
+                            </div>
+                            """,
+                            unsafe_allow_html=True,
+                        )
+
     st.markdown('</div>', unsafe_allow_html=True)
 
 # -------------------------------------------------------------
