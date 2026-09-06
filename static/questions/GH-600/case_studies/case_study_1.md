@@ -31,7 +31,43 @@ The testing team at Contoso identifies that the customer portal uses inconsisten
 
 # Agent Logs
 You have the following logs for the multi-agent workflow used in repo2.
-![](c1_im1.png)
+```
+2026-03-20 13:32:46.705 [info] [code-referencing] Public code references are enabled.
+2026-03-20 13:32:46.828 [info] Fetched model metadata in 124ms e0c73fe9-b053-4d9b-a2c3-a34d25bda491
+2026-03-20 13:32:46.832 [info] ccreq:2b92362f.copilotmd | markdown
+2026-03-20 13:33:08.382 [info] [FolderRepositoryManager] Workspace isolation mode selected for session untitled-432b4bb1-1406-474e-b15e-e10575a945bb, skipping worktree creation
+2026-03-20 13:33:08.384 [info] [CopilotCLIMcpHandler] loadMcpConfig called. CLIMCPServerEnabled=false
+2026-03-20 13:33:08.481 [info] [CopilotCLISession] Passing 1 MCP server(s) to SDK: [github]
+2026-03-20 13:33:08.481 [info] [CopilotCLISession] github: type=http
+2026-03-20 13:33:08.903 [info] Using Copilot CLI session: de04f0fe-4c01-4963-ae73-374e482eb771 (isNewSession: true, isolationEnabled: false, workingDirectory: file:///d%3A/git/code, worktreePath: undefined)
+2026-03-20 13:33:09.208 [info] [CopilotCLISession] Invoking session de04f0fe-4c01-4963-ae73-374e482eb771
+2026-03-20 13:33:09.209 [info] ccreq:e5987520.copilotmd | markdown
+2026-03-20 13:34:49.089 [info] message 0 returned. finish reason: [stop]
+2026-03-20 13:34:49.093 [info] request done: requestId: [8fac4c58-84fa-46d3-ba8f-2a5a61119df9] model deployment ID: []
+2026-03-20 13:34:49.095 [info] ccreq:e52a1868.copilotmd | success | gpt-4o-mini -> gpt-4o-mini-2024-07-18 | 606ms | [copilotLanguageModelWrapper]
+2026-03-20 13:34:49.765 [info] ccreq:9ffad198.copilotmd | markdown
+2026-03-20 13:35:04.476 [info] [FolderRepositoryManager] Workspace isolation mode selected for session untitled-e49263e-a119-40af-93bc-0c7e5ff093cc, skipping worktree creation
+2026-03-20 13:35:04.477 [info] [CopilotCLIMcpHandler] loadMcpConfig called. CLIMCPServerEnabled=false
+2026-03-20 13:35:04.538 [info] [CopilotCLISession] Passing 1 MCP server(s) to SDK: [github]
+2026-03-20 13:35:04.538 [info] [CopilotCLISession] github: type=http
+2026-03-20 13:35:04.847 [info] Using Copilot CLI session: 6852c5dc-ce11-4f86-85aa-d879812a12d0 (isNewSession: true, isolationEnabled: false, workingDirectory: file:///d%3A/git/code, worktreePath: undefined)
+2026-03-20 13:35:05.049 [info] [CopilotCLISession] Invoking session 6852c5dc-ce11-4f86-85aa-d879812a12d0
+2026-03-20 13:35:10.730 [info] ccreq:fb9aca1c.copilotmd | markdown
+2026-03-20 13:35:21.212 [info] message 0 returned. finish reason: [stop]
+2026-03-20 13:35:21.215 [info] request done: requestId: [6e4e18a3-6196-434b-84b3-a972330e822a] model deployment ID: []
+2026-03-20 13:35:21.217 [info] ccreq:75e978d7.copilotmd | success | gpt-4o-mini -> gpt-4o-mini-2024-07-18 | 618ms | [copilotLanguageModelWrapper]
+2026-03-20 13:35:31.473 [info] ccreq:76a9c1aa.copilotmd | markdown
+2026-03-20 13:35:31.859 [info] [CopilotCLIMcpHandler] loadMcpConfig called. CLIMCPServerEnabled=false
+2026-03-20 13:35:31.909 [info] [CopilotCLISession] Passing 1 MCP server(s) to SDK: [github]
+2026-03-20 13:35:31.909 [info] [CopilotCLISession] github: type=http
+2026-03-20 13:35:32.223 [info] ccreq:adfc457f.copilotmd | markdown
+2026-03-20 13:35:32.518 [info] message 0 returned. finish reason: [stop]
+2026-03-20 13:35:32.522 [info] request done: requestId: [a16313c7-578e-42c2-a7d3-e755e76ccb64] model deployment ID: []
+2026-03-20 13:35:32.523 [info] ccreq:0fb9e216.copilotmd | success | gpt-4o-mini -> gpt-4o-mini-2024-07-18 | 457ms | [copilotLanguageModelWrapper]
+2026-03-20 13:35:32.634 [info] [CopilotCLIMcpHandler] loadMcpConfig called. CLIMCPServerEnabled=false
+2026-03-20 13:35:32.654 [info] [CopilotCLISession] Passing 1 MCP server(s) to SDK: [github]
+2026-03-20 13:35:32.654 [info] [CopilotCLISession] github: type=http
+```
 
 # Planned Changes
 Contoso plans to have all agents and developers in repo1 use the Microsoft Learn MCP to ensure that reviews are validated by using the appropriate documentation. This must be implemented centrally.

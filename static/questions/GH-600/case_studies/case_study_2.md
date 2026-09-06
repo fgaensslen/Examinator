@@ -56,4 +56,14 @@ Litware identifies the following security requirements:
 - The developers must NOT be able to self-approve.
 
 # Agent configuration
-![](c2_im1.png)
+```yaml
+01 ---
+02 name: agent1
+03 description: Coordinates code changes for the product-04 api repository using approved tools and conventions.
+05 tools: ['read', 'search', 'edit']
+06 model: gpt-5.2
+07 user-invokable: true
+08 disable-model-invocation: false
+09 ---
+10 You are agent1 for the product-api repository.
+```
