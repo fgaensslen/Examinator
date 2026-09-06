@@ -15,7 +15,7 @@ values_pool:
     - "Yes"
     - "No"
 correct_mapping:
-    blank_1: "No"
+    blank_1: "Yes"
     blank_2: "Yes"
     blank_3: "No"
 ---
