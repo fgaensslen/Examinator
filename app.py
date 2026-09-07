@@ -14,7 +14,7 @@ from config import (
     BASE_DIR, QUESTIONS_DIR, PAGE_TITLE, PAGE_ICON,
     ITEMS_PER_PAGE, DEFAULT_QUESTIONS, HR_DIVIDER
 )
-from styles import apply_styles
+from styles import apply_styles, apply_tooltip_script
 from utils import load_last_updates, get_available_exams, load_questions
 from parsers import parse_case_study
 from state import initialize_session_state, toggle_favorite, flush_pending_favorites
@@ -117,6 +117,7 @@ st.set_page_config(page_title=PAGE_TITLE, page_icon=PAGE_ICON, layout="centered"
 
 # Apply custom CSS
 apply_styles()
+apply_tooltip_script()
 
 # Initialize session state
 initialize_session_state()
