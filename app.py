@@ -194,7 +194,9 @@ if st.session_state.current_view == "dashboard":
             )
 
             for exam_name, q_count in section_exams:
-                date_str = last_updates.get(exam_name)
+                update_info = last_updates.get(exam_name, {})
+                certification_name = update_info.get("name")
+                date_str = update_info.get("date")
                 update_line = f"Updated {date_str}" if date_str else "Update date unavailable"
                 logo_uri = github_logo_uri if exam_name.upper().startswith("GH-") else ms_logo_uri
                 logo_html = (
@@ -225,7 +227,10 @@ if st.session_state.current_view == "dashboard":
                         update_col, favorite_col = st.columns([6, 1], gap="small", vertical_alignment="bottom")
                         with update_col:
                             st.markdown(
-                                f'<div class="exam-tile-meta" style="margin-top:6px; font-size:13px; color:#dbeafe;">{update_line}</div>',
+                                f'<div class="exam-tile-meta" style="font-size:13px; color:#dbeafe;">'
+                                f'<div style="font-size:13px; margin-bottom:12px;">{certification_name or "Certification name unavailable"}</div>'
+                                f'<div>{update_line}</div>'
+                                f'</div>',
                                 unsafe_allow_html=True,
                             )
                         with favorite_col:

@@ -471,7 +471,11 @@ div[class*="st-key-exam-header-"] {
     border-radius: 8px;
     padding: 9px 11px 3px !important;
     margin-bottom: 4px;
+    row-gap: 0 !important;
     overflow: visible !important;
+}
+div[class*="st-key-exam-header-"] [data-testid="stMarkdownContainer"] p {
+    margin: 0 !important;
 }
 div[class*="st-key-exam-header-"] [data-testid="stHorizontalBlock"] {
     width: 100% !important;
