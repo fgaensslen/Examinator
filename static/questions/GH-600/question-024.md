@@ -12,7 +12,6 @@ question: |
     -Add a second handoff that has label: Run Review, agent: code-review, and prompt: Review the code changes made in the previous step.
     - No other agent files are modified.
 
-
     For each of the following statements, select Yes if the statement is true. Otherwise, select No.
 
     NOTE: Each correct selection is worth one point.
@@ -26,9 +25,9 @@ correct_mapping:
     blank_2: "No"
     blank_3: "Yes"
 ---
-The "Run Review" handoff resolves to "review.agent.md".
+The Run Review handoff resolves to review.agent.md.
 {blank_1}
-The "Start Implementation" handoff fails to identify the target agent.
+The Start Implementation handoff fails to identify the target agent.
 {blank_2}
-Selectin "Start Implementation" switches the chat to the "implementer" agent and automatically submits the handoff prompt to the agent by using "GPT-5.2 (copilot)".
+Selecting Start Implementation switches the chat to the implementer agent and automatically submits the handoff prompt to the agent by using GPT-5.2 (copilot).
 {blank_3}

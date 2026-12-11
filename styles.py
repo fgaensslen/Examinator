@@ -408,6 +408,20 @@ div[data-testid="stContainer"] {
     font-size: 13px !important;
 }
 
+/* Long selectbox answers are shown truncated with an ellipsis (the dropdown
+   list is virtualized by Streamlit with a fixed row height, so wrapped text
+   would overlap the next row). A native title tooltip with the full text is
+   added via JS (see TOOLTIP_JS in styles.py) so the full answer is still
+   readable on hover, both for closed selectboxes and open dropdown options. */
+[data-testid="stSelectbox"] input[role="combobox"] {
+    text-overflow: ellipsis !important;
+}
+[data-testid="stSelectboxVirtualDropdown"] [role="option"] {
+    padding-top: 0.6rem !important;
+    padding-bottom: 0.6rem !important;
+    border-bottom: 1px solid rgba(128, 128, 128, 0.2) !important;
+}
+
 /* ------------------------------------------------------------- */
 /* RIGHT-ALIGN EXPANDER HEADER META TEXT                         */
 /* ------------------------------------------------------------- */
@@ -457,7 +471,11 @@ div[class*="st-key-exam-header-"] {
     border-radius: 8px;
     padding: 9px 11px 3px !important;
     margin-bottom: 4px;
+    row-gap: 0 !important;
     overflow: visible !important;
+}
+div[class*="st-key-exam-header-"] [data-testid="stMarkdownContainer"] p {
+    margin: 0 !important;
 }
 div[class*="st-key-exam-header-"] [data-testid="stHorizontalBlock"] {
     width: 100% !important;
@@ -772,3 +790,42 @@ def apply_styles():
     """Apply custom CSS styles to the Streamlit app."""
     import streamlit as st
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
+
+
+# Adds a native title tooltip (full text on hover) to truncated selectbox
+# values/options, since the dropdown list is virtualized and can't reliably
+# wrap long text without overlapping rows.
+TOOLTIP_JS = """
+<script>
+(function() {
+    function addTooltips(doc) {
+        doc.querySelectorAll('[data-testid="stSelectboxVirtualDropdown"] [role="option"]').forEach(function(opt) {
+            var text = opt.textContent.trim();
+            if (text && opt.getAttribute("title") !== text) {
+                opt.setAttribute("title", text);
+            }
+        });
+        doc.querySelectorAll('[data-testid="stSelectbox"] input[role="combobox"]').forEach(function(inp) {
+            if (inp.value) {
+                if (inp.getAttribute("title") !== inp.value) {
+                    inp.setAttribute("title", inp.value);
+                }
+            } else if (inp.hasAttribute("title")) {
+                inp.removeAttribute("title");
+            }
+        });
+    }
+    var doc = window.parent.document;
+    addTooltips(doc);
+    new MutationObserver(function() { addTooltips(doc); }).observe(doc.body, {childList: true, subtree: true});
+    setInterval(function() { addTooltips(doc); }, 500);
+})();
+</script>
+"""
+
+
+def apply_tooltip_script():
+    """Inject JS that adds hover tooltips for truncated selectbox text."""
+    import streamlit.components.v1 as components
+    components.html(TOOLTIP_JS, height=0)
+

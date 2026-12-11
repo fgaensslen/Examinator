@@ -11,8 +11,8 @@ from parsers import detect_code_language
 
 
 @st.cache_data
-def load_last_updates(filepath: str = None) -> dict[str, str]:
-    """Reads last_update.md and returns a dict: {'DP-800': '18.07.2026', ...}"""
+def load_last_updates(filepath: str = None) -> dict[str, dict[str, str]]:
+    """Reads last_update.md and returns certification names and dates by exam."""
     if filepath is None:
         filepath = str(LAST_UPDATES_FILE)
     
@@ -22,13 +22,19 @@ def load_last_updates(filepath: str = None) -> dict[str, str]:
 
     with open(filepath, "r", encoding="utf-8") as f:
         current_exam = None
+        certification_name = None
         for line in f:
             line = line.strip()
-            if line.startswith("#"):
-                current_exam = line.lstrip("#").strip()
-            elif line and current_exam:
-                updates[current_exam] = line
-                current_exam = None
+            if line.startswith("# "):
+                current_exam = line[2:].strip()
+                certification_name = None
+            elif line.startswith("## ") and current_exam:
+                certification_name = line[3:].strip()
+            elif line and current_exam and certification_name:
+                updates[current_exam] = {
+                    "name": certification_name,
+                    "date": line,
+                }
 
     return updates
 

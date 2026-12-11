@@ -14,7 +14,7 @@ from config import (
     BASE_DIR, QUESTIONS_DIR, PAGE_TITLE, PAGE_ICON,
     ITEMS_PER_PAGE, DEFAULT_QUESTIONS, HR_DIVIDER
 )
-from styles import apply_styles
+from styles import apply_styles, apply_tooltip_script
 from utils import load_last_updates, get_available_exams, load_questions
 from parsers import parse_case_study
 from state import initialize_session_state, toggle_favorite, flush_pending_favorites
@@ -117,6 +117,7 @@ st.set_page_config(page_title=PAGE_TITLE, page_icon=PAGE_ICON, layout="centered"
 
 # Apply custom CSS
 apply_styles()
+apply_tooltip_script()
 
 # Initialize session state
 initialize_session_state()
@@ -193,7 +194,9 @@ if st.session_state.current_view == "dashboard":
             )
 
             for exam_name, q_count in section_exams:
-                date_str = last_updates.get(exam_name)
+                update_info = last_updates.get(exam_name, {})
+                certification_name = update_info.get("name")
+                date_str = update_info.get("date")
                 update_line = f"Updated {date_str}" if date_str else "Update date unavailable"
                 logo_uri = github_logo_uri if exam_name.upper().startswith("GH-") else ms_logo_uri
                 logo_html = (
@@ -224,7 +227,10 @@ if st.session_state.current_view == "dashboard":
                         update_col, favorite_col = st.columns([6, 1], gap="small", vertical_alignment="bottom")
                         with update_col:
                             st.markdown(
-                                f'<div class="exam-tile-meta" style="margin-top:6px; font-size:13px; color:#dbeafe;">{update_line}</div>',
+                                f'<div class="exam-tile-meta" style="font-size:13px; color:#dbeafe;">'
+                                f'<div style="font-size:13px; margin-bottom:12px;">{certification_name or "Certification name unavailable"}</div>'
+                                f'<div>{update_line}</div>'
+                                f'</div>',
                                 unsafe_allow_html=True,
                             )
                         with favorite_col:
