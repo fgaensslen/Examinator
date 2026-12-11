@@ -4,8 +4,8 @@ import re
 EXTRACTED_FILE = r"C:\Users\Florian\Downloads\extracted_links.txt"
 OUTPUT_FILE = r"C:\Users\Florian\Downloads\extracted_links.txt"
 
-# Set the expected total number of questions for the exam (e.g., GH-600)
-EXPECTED_QUESTION_COUNT = 0 # <<<<< CHECK EXAMTOPICS AND WRITE THE NUMBER OF EXPECTED QUESTIONS HERE (e.g., 58 for GH-600) >>>>>>
+EXAM_NAME = # Set the exam name here
+EXPECTED_QUESTION_COUNT =  # <<<<< CHECK EXAMTOPICS AND WRITE THE NUMBER OF EXPECTED QUESTIONS HERE (e.g., 58 for GH-600)
 
 def fill_missing_links():
     # 1. Read existing links
@@ -64,7 +64,7 @@ def fill_missing_links():
     for missing_id in sorted(missing_ids):
         # We construct generic replacement URLs for missing IDs
         # Note: Examtopics will automatically redirect any valid discussion ID to its correct URL title
-        gen_url = f"https://www.examtopics.com/discussions/microsoft/view/{missing_id}-exam-gh-600-discussion/"
+        gen_url = f"https://www.examtopics.com/discussions/microsoft/view/{missing_id}-exam-{EXAM_NAME}-discussion/"
         generated_links.append(gen_url)
         complete_links.append(gen_url)
 

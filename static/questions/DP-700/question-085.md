@@ -1,0 +1,11 @@
+---
+question: "HOTSPOT
+You have a Fabric workspace.
+You are debugging a statement and discover the following issues:
+Sometimes, the statement fails to return all the expected rows.
+The PurchaseDate output column is NOT in the expected format of mmm dd, yy.
+You need to resolve the issues. The solution must ensure that the data types of the results are retained. The results can contain blank cells.
+How should you complete the statement? To answer, select the appropriate options in the answer area.
+
+NOTE: Each correct selection is worth one point."
+---

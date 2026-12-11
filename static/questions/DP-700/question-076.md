@@ -1,0 +1,14 @@
+---
+question: "HOTSPOT
+You have a Fabric workspace that contains a warehouse named Warehouse1. Warehouse1 contains the following tables and columns.
+
+
+
+You need to denormalize the tables and include the ContractType and StartDate columns in the Employee table. The solution must meet the following requirements:
+Ensure that the StartDate column is of the date data type.
+Ensure that all the rows from the Employee table are preserved and include any matching rows from the Contract table.
+Ensure that the result set displays the total number of employees per contract type for all the contract types that have more than two employees.
+How should you complete the statement? To answer, select the appropriate options in the answer area.
+
+NOTE: Each correct selection is worth one point."
+---

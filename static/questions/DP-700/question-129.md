@@ -1,0 +1,11 @@
+---
+question: "HOTSPOT
+You have a Fabric workspace that contains an eventstream named EventStream1.
+You discover that an EventStream1 transformation fails.
+You need to find the following error information:
+The error details, including the occurrence time
+The total number of errors
+
+What should you use? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point."
+---

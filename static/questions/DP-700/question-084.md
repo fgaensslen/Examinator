@@ -1,0 +1,23 @@
+---
+question: "You have a Fabric workspace that contains an eventhouse and a KQL database named Database1. Database1 has the following:
+A table named Table1
+A table named Table2
+An update policy named Policy1
+Policy1 sends data from Table1 to Table2.
+The following is a sample of the data in Table2.
+
+
+
+Recently, the following actions were performed on Table1:
+An additional element named temperature was added to the StreamData column.
+The data type of the Timestamp column was changed to date.
+The data type of the DeviceId column was changed to string.
+You plan to load additional records to Table2.
+Which two records will load from Table1 to Table2? Each correct answer presents a complete solution.
+NOTE: Each correct selection is worth one point."
+---
+
+- [x] A. B.
+- [ ] B. C.
+- [ ] C. D.
+- [ ] D. Show Suggested Answer

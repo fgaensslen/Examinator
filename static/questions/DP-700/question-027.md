@@ -1,0 +1,7 @@
+---
+question: "DRAG DROP
+Your company has a team of developers. The team creates Python libraries of reusable code that is used to transform data.
+You create a Fabric workspace name Workspace1 that will be used to develop extract, transform, and load (ETL) solutions by using notebooks.
+You need to ensure that the libraries are available by default to new notebooks in Workspace1.
+Which three actions should you perform in sequence? To answer, move the appropriate actions from the list of actions to the answer area and arrange them in the correct order."
+---

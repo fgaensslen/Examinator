@@ -99,7 +99,7 @@ async def scrape_questions():
                         out.write(f"[ATTACHED IMAGES: {', '.join(downloaded_image_names)}]\n\n")
                     out.write(data['text'])
 
-                await asyncio.sleep(0.5)
+                await asyncio.sleep(2)
 
             except Exception as e:
                 print(f"[-] Failed to scrape {url}: {e}")

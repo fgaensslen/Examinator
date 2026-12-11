@@ -1,0 +1,9 @@
+---
+question: "HOTSPOT
+You have a Fabric workspace that contains a warehouse named DW1. DW1 contains the following tables and columns.
+
+
+You need to create an output that presents the summarized values of all the order quantities by year and product. The results must include a summary of the order quantities at the year level for all the products.
+How should you complete the code? To answer, select the appropriate options in the answer area.
+NOTE: Each correct selection is worth one point."
+---
