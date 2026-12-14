@@ -1,3 +1,7 @@
+# DP-700
+## Fabric Data Engineer Associate
+11.12.2026
+
 # DP-800
 ## SQL AI Developer Associate
 18.07.2026
