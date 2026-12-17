@@ -4,6 +4,9 @@ linked_questions:
   - question-039.md
   - question-040.md
   - question-041.md
+  - question-065.md
+  - question-074.md
+  - question-075.md
 ---
 
 # Case Study
@@ -17,7 +20,6 @@ At the end of this case study, a review screen will appear. This screen allows y
 Contoso, Ltd. is an online retail company that wants to modernize its analytics platform by moving to Fabric. The company plans to begin using Fabric for marketing analytics.
 
 # IT Structure
-
 The company’s IT department has a team of data analysts and a team of data engineers that use analytics systems.
 
 The data engineers perform the ingestion, transformation, and loading of data. They prefer to use Python or SQL to transform the data.
@@ -25,12 +27,10 @@ The data engineers perform the ingestion, transformation, and loading of data. T
 The data analysts query data and create semantic models and reports. They are qualified to write queries in Power Query and T-SQL.
 
 # Fabric
-
 Contoso has an F64 capacity named Cap1. All Fabric users are allowed to create items.
 Contoso has two workspaces named WorkspaceA and WorkspaceB that currently use Pro license mode.
 
 # Source Systems
-
 Contoso has a point of sale (POS) system named POS1 that uses an instance of SQL Server on Azure Virtual Machines in the same Microsoft Entra tenant as Fabric. The host virtual machine is on a private virtual network that has public access blocked. POS1 contains all the sales transactions that were processed on the company’s website.
 
 The company has a software as a service (SaaS) online marketing app named MAR1. MAR1 has seven entities. The entities contain data that relates to email open rates and interaction rates, as well as website interactions. The data can be exported from MAR1 by calling REST APIs. Each entity has a different endpoint.
@@ -38,7 +38,6 @@ The company has a software as a service (SaaS) online marketing app named MAR1. 
 Contoso has been using MAR1 for one year. Data from prior years is stored in Parquet files in an Amazon Simple Storage Service (Amazon S3) bucket. There are 12 files that range in size from 300 MB to 900 MB and relate to email interactions.
 
 # Product Data
-
 POS1 contains a product list and related data. The data comes from the following three tables:
 
 - Products
@@ -62,7 +61,6 @@ The VP of marketing at Contoso requires analysis on the effectiveness of differe
 The data engineering team has successfully exported data from MAR1. The team experiences transient connectivity errors, which causes the data exports to fail.
 
 # Planned Changes
-
 Contoso plans to create the following two lakehouses:
 
 - Lakehouse1: Will store both raw and cleansed data from the sources
@@ -72,7 +70,6 @@ Additional items will be added to facilitate data ingestion and transformation.
 Contoso plans to use Azure Repos for source control in Fabric.
 
 # Technical Requirements
-
 The new lakehouses must follow a medallion architecture by using the following three layers: bronze, silver, and gold. There will be extensive data cleansing required to populate the MAR1 data in the silver layer, including deduplication, the handling of missing values, and the standardizing of capitalization.
 
 Each layer must be fully populated before moving on to the next layer. If any step in populating the lakehouses fails, an email must be sent to the data engineers.
@@ -96,12 +93,14 @@ Lakehouses, data pipelines, and notebooks must be stored in WorkspaceA. Semantic
 Once a week, old files that are no longer referenced by a Delta table log must be removed.
 
 # Data Transformation
-
 In the POS1 product data, ProductID values are unique. The product dimension in the gold layer must include only active products from product list. Active products are identified by an IsActive value of 1.
 
 Some product categories and subcategories are NOT assigned to any product. They are NOT analytically relevant and must be omitted from the product dimension in the gold layer.
 
 # Data Security
-
 Security in Fabric must meet the following requirements:
-The data engineers must have read and write access to all the lakehouses, including the underlying files.
+
+- The data engineers must have read and write access to all the lakehouses, including the underlying files.
+- The data analysts must only have read access to the Delta tables in the gold layer.
+- The data analysts must NOT have access to the data in the bronze and silver layers.
+- The data engineers must be able to commit changes to source control in WorkspaceA.

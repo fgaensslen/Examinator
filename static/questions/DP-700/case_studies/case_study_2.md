@@ -6,6 +6,8 @@ linked_questions:
   - question-036.md
   - question-037.md
   - question-038.md
+  - question-072.md
+  - question-073.md
 ---
 
 # Case Study
