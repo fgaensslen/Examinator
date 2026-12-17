@@ -1,23 +1,28 @@
 ---
-question: "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.
+question: |
+    You have a Fabric eventstream that loads data into a table named Bike_Location in a KQL database. The table contains the following columns:
 
-After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.
-You have a Fabric eventstream that loads data into a table named Bike_Location in a KQL database. The table contains the following columns:
-BikepointID
-Street
-Neighbourhood
-No_Bikes
-No_Empty_Docks
-Timestamp
+    - BikepointID
+    - Street
+    - Neighbourhood
+    - No_Bikes
+    - No_Empty_Docks
+    - Timestamp
 
-You need to apply transformation and filter logic to prepare the data for consumption. The solution must return data for a neighbourhood named Sands End when No_Bikes is at least 15. The results must be ordered by No_Bikes in ascending order.
+    You need to apply transformation and filter logic to prepare the data for consumption. The solution must return data for a neighbourhood named Sands End when No_Bikes is at least 15. The results must be ordered by No_Bikes in ascending order.
 
-Solution: You use the following code segment:
+    Solution: You use the following code segment:
 
+    ```sql
+    SELECT BikepointID, Street, Neighbourhood, No_Bikes, No_Empty_Docks, Timestamp
+    FROM bike_location
+    WHERE neighbourhood = 'Sands End'
+    AND no_bikes >= 15
+    ORDER BY no_bikes
+    ```
 
-
-Does this meet the goal?"
+    Does this meet the goal?
 ---
 
-- [ ] A. Yes
-- [x] B. No
+- [ ] Yes
+- [x] No
