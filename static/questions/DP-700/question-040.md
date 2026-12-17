@@ -15,7 +15,6 @@ question: |
 
     Use notebookutils.credentials.putSecret and specify the key vault URL and key vault secret.
 
-
     Does this meet the goal?
 ---
 

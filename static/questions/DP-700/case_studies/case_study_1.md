@@ -2,6 +2,8 @@
 linked_questions:
   - question-001.md
   - question-039.md
+  - question-040.md
+  - question-041.md
 ---
 
 # Case Study
