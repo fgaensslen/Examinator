@@ -1,24 +1,39 @@
 ---
-question: "Note: This question is part of a series of questions that present the same scenario. Each question in the series contains a unique solution that might meet the stated goals. Some question sets might have more than one correct solution, while others might not have a correct solution.
-After you answer a question in this section, you will NOT be able to return to it. As a result, these questions will not appear in the review screen.
-You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format.
+question: |
+    You have a KQL database that contains two tables named Stream and Reference. Stream contains streaming data in the following format.
 
+    | Column name | Data type |
+    | :--- | :--- |
+    | Timestamp | Datetime |
+    | GeoLocation | Dynamic |
+    | Temperature | Decimal |
+    | DeviceId | Int |
 
+    Reference contains reference data in the following format.
 
-Reference contains reference data in the following format.
+    | Column name | Data type |
+    | :--- | :--- |
+    | DeviceId | Int |
+    | DeviceName | String |
 
+    Both tables contain millions of rows.
 
+    You have the following KQL queryset.
 
-Both tables contain millions of rows.
-You have the following KQL queryset.
+    ```kql
+    01 Stream
+    02 | extend lat = todouble(GeoLocation.Latitude), long = todouble(GeoLocation.Longitude)
+    03 | join kind=inner Reference on DeviceId
+    04 | project Timestamp, lat, long, Temperature, DeviceName
+    05 | filter Temperature > 10
+    06 | render scatterchart with (Kind = map)
+    ```
 
+    You need to reduce how long it takes to run the KQL queryset.
 
+    Solution: You change project to extend.
 
-You need to reduce how long it takes to run the KQL queryset.
-Solution: You change project to extend.
-
-Does this meet the goal?"
+    Does this meet the goal?
 ---
-
-- [ ] A. Yes
-- [x] B. No
+- [ ] Yes
+- [x] No
